@@ -26,7 +26,7 @@ nltk.download('punkt_tab')
 nltk.download('stopwords')
 
 
-st.title("AI Bootcamp Assignment")
+st.title("AI Bootcamp Assignment 01 ")
 
 st.write(
     "Upload PDF or DOCX files for summarization, heading extraction, and semantic search."
