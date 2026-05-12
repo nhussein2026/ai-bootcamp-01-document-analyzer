@@ -8,7 +8,7 @@ A Streamlit web application that allows users to upload PDF or DOCX files and pe
 
 ## 🚀 Live Demo
 
-👉 [Open on Streamlit](https://your-app-name.streamlit.app) ← *replace with your deployed URL*
+👉 [Open on Streamlit](https://ai-bootcamp-assignment-1.streamlit.app/)
 
 ---
 
@@ -79,8 +79,8 @@ Display Results in Streamlit UI
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/your-username/your-repo-name.git
-cd your-repo-name
+git clone https://github.com/nhussein2026/ai-bootcamp-assignment-1.git
+cd ai-bootcamp-assignment-1
 
 # 2. Install dependencies
 pip install -r requirements.txt
