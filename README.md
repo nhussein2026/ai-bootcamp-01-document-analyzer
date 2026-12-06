@@ -1,169 +1,74 @@
-# 📄 Intelligent Document Analyzer
+<!-- readme-standard: 1.1 -->
+# Document Analyzer (AI Bootcamp Assignment 1)
 
-> AI Bootcamp — Assignment 01 | Built without LLMs or generative AI APIs
+## Overview
 
-A Streamlit web application that allows users to upload PDF or DOCX files and perform intelligent document analysis using classical NLP techniques.
+A Streamlit app that analyses an uploaded PDF or Word (DOCX) file without LLMs or generative AI APIs. It extracts the text, builds an extractive summary from word counts, lists the document's headings and searches the text with TF-IDF and cosine similarity. For a PDF it also shows the text of each page.
 
----
+## Project Journey
 
-## 🚀 Live Demo
+I built this in May 2026 as the first assignment of an AI engineering bootcamp. The task was to analyse documents with classical NLP only, with no LLMs or generative AI APIs. It is the first of three bootcamp assignments; the others are [ai-bootcamp-02-device-advisor-agent](https://github.com/nhussein2026/ai-bootcamp-02-device-advisor-agent) and [ai-bootcamp-03-essay-agent](https://github.com/nhussein2026/ai-bootcamp-03-essay-agent).
 
-👉 [Open on Streamlit](https://ai-bootcamp-assignment-1.streamlit.app/)
+- **Role:** Sole developer
+- **Team:** Solo
+- **Dates:** May 2026
 
----
+## Project Status
 
-## ✨ Features
+**Archived.** No longer worked on. The app runs locally; the Streamlit Cloud demo is no longer public. Kept for reference.
 
-### 1. Document Summarization
-- Extracts the most important sentences using **frequency-based extractive summarization**
-- Summary length is at least **10% of the original document**
-- Preserves main ideas, key concepts, and important information
-- No LLMs or generative AI APIs used — purely statistical NLP
+## Technologies
 
-### 2. Heading & Subheading Extraction
-- **PDF:** Detects headings using regex patterns (e.g. `1.`, `1.1`, `2.` — numbered titles starting with a capital letter)
-- **DOCX:** Detects headings using Word's built-in `Heading` paragraph styles
-- Displays extracted headings as a structured index / table of contents
+| Category | Used |
+| --- | --- |
+| Languages | Python |
+| Frameworks and Libraries | Streamlit, NLTK (sentence and word tokenizers, English stopwords), PyPDF2, python-docx, Beautiful Soup 4, scikit-learn (`TfidfVectorizer`, `cosine_similarity`) |
+| Development Tools | Google Colab (first version), pip |
 
-### 3. Semantic Search
-- Enter a keyword, phrase, or topic sentence
-- The app searches the document semantically using **TF-IDF vectorization** and **cosine similarity**
-- Returns the top 5 most relevant sentences with similarity scores
+## How to Run
 
----
-
-## 🛠️ Tech Stack
-
-| Purpose | Library |
-|---|---|
-| Web UI | `streamlit` |
-| PDF text extraction | `PyPDF2` |
-| DOCX text extraction | `python-docx` |
-| NLP preprocessing | `nltk` (tokenization, stopwords) |
-| HTML cleaning | `beautifulsoup4` |
-| Summarization | Frequency-based scoring (custom implementation) |
-| Semantic search | `scikit-learn` — `TfidfVectorizer`, `cosine_similarity` |
-
----
-
-## ⚙️ System Architecture
-
-```
-Upload PDF / DOCX
-       ↓
-Extract Raw Text
-       ↓
-Clean & Preprocess Text
-  (lowercase, remove HTML, URLs, punctuation, extra whitespace)
-       ↓
-Tokenize into Sentences
-       ↓
-  ┌────────────────────────────────┐
-  │  Summarization                 │  ← Word frequency scoring → top N sentences
-  │  Heading Extraction            │  ← Regex (PDF) / Style detection (DOCX)
-  │  Semantic Search               │  ← TF-IDF vectors + cosine similarity
-  └────────────────────────────────┘
-       ↓
-Display Results in Streamlit UI
-```
-
----
-
-## 📦 Installation & Local Setup
-
-### Prerequisites
-- Python 3.8 or higher
-- pip
-
-### Steps
+Prerequisites: Python 3 and pip.
 
 ```bash
-# 1. Clone the repository
-git clone https://github.com/nhussein2026/ai-bootcamp-assignment-1.git
-cd ai-bootcamp-assignment-1
-
-# 2. Install dependencies
+git clone https://github.com/nhussein2026/ai-bootcamp-01-document-analyzer.git
+cd ai-bootcamp-01-document-analyzer
 pip install -r requirements.txt
-
-# 3. Run the app
 streamlit run app.py
 ```
 
-The app will open automatically at `http://localhost:8501`
+The app opens at <http://localhost:8501>. On start it downloads the NLTK data it needs (`punkt`, `punkt_tab`, `stopwords`), so it needs an internet connection.
 
----
+## Project Structure
 
-## 📋 Requirements
-
-Create a `requirements.txt` file with the following:
-
-```
-streamlit
-PyPDF2
-python-docx
-nltk
-beautifulsoup4
-scikit-learn
+```text
+app.py            the whole app: upload, text extraction, cleaning, summary, headings, search, page viewer
+requirements.txt  Python dependencies
 ```
 
----
+## Learning
 
-## 📁 Project Structure
+### Key Concepts
 
-```
-├── app.py               # Main Streamlit application
-├── requirements.txt     # Python dependencies
-├── README.md            # This file
-└── sample_docs/         # Sample PDF and DOCX files for testing (optional)
-```
+- **Text extraction**: PyPDF2 reads the text of each PDF page; python-docx reads Word paragraphs and their styles.
+- **Text cleaning**: lower case, HTML removed with Beautiful Soup, then URLs, punctuation and extra whitespace removed with regular expressions.
+- **Extractive summary**: words are counted without stopwords, each sentence is scored by the counts of its words, and the top 10% of sentences (at least 3) are kept in their original order.
+- **Heading detection**: in a PDF, numbered lines such as `1.2 Results` (regular expression); in a Word file, paragraphs with a `Heading` style.
+- **TF-IDF search**: the sentences and the query become TF-IDF vectors, and the five sentences with the highest cosine similarity are shown with their scores.
 
----
+## Limitations
 
-## 🧪 How to Use
+**Known bugs**
+- Punctuation is removed before the text is split into sentences, so the whole document becomes one sentence. The summary then shows the full cleaned text, and search always returns that one result.
 
-1. Open the app (locally or via the Streamlit link above)
-2. Upload a **PDF** or **DOCX** file using the file uploader
-3. The app will automatically:
-   - Extract and display a **summary**
-   - Show **extracted headings** as a table of contents
-   - Display individual **pages** (PDF only)
-4. Use the **search box** to enter a query and retrieve the most semantically relevant sentences from the document
+**Technical limitations**
+- PDF headings are found only when they are numbered and start with a capital letter; PyPDF2 gives no font sizes.
+- Only English stopwords are used.
+- Search matches words, not meaning: a query that uses different words from the document finds nothing useful.
 
----
+## Credits
 
-## 📌 Important Notes
+- The assignment was set by the AI engineering bootcamp.
 
-- This project uses **only classical NLP and statistical methods** — no ChatGPT, Gemini, Claude, or any external LLM/generative AI API is used in the core logic
-- Summarization is **extractive** (selects existing sentences), not abstractive
-- Semantic search is powered by **TF-IDF + cosine similarity** (no neural embeddings)
+## License
 
----
-
-## 🏗️ Challenges & Design Decisions
-
-- **PDF heading detection** relies on regex patterns for numbered titles since PyPDF2 does not expose font metadata. For more accurate detection, PyMuPDF could be used in a future version.
-- **Sentence scoring** uses a word-frequency approach rather than TextRank to keep the implementation simple and dependency-light.
-- **Indentation bug note:** The original code had a Python indentation issue where sentence scoring and summary generation were accidentally nested inside the word-frequency loop — this is a known limitation that can affect summary quality.
-
----
-
-## 📚 Libraries Used
-
-- [Streamlit](https://streamlit.io/) — web UI framework
-- [PyPDF2](https://pypdf2.readthedocs.io/) — PDF text extraction
-- [python-docx](https://python-docx.readthedocs.io/) — DOCX parsing
-- [NLTK](https://www.nltk.org/) — tokenization and stopwords
-- [BeautifulSoup4](https://www.crummy.com/software/BeautifulSoup/) — HTML cleaning
-- [scikit-learn](https://scikit-learn.org/) — TF-IDF and cosine similarity
-
----
-
-## 👤 Author
-
-**Nasser Hussein**  
-AI Bootcamp — Assignment 01  
-Submitted for review via GitHub + Streamlit
-
----
-
-*Built as part of the AI Bootcamp curriculum. All core logic implemented using classical NLP — no generative AI APIs used.*
+No licence: all rights reserved. © 2026 Nasser Hussein.
